@@ -1,0 +1,912 @@
+<html lang="ko"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>달콤베이커리 | 세상에 하나뿐인 주문제작 케이크</title>
+  <meta name="description" content="100% 수제 케이크 전문점. 당신의 사진과 스토리로 만드는 주문제작 케이크. 강남·서초 전지역 픽업 및 배달.">
+  <meta name="keywords" content="주문제작 케이크, 강남 케이크, 돌잔치 케이크, 생일 케이크, 웨딩 케이크, 케이크 픽업, 케이크 배달, 수제 케이크">
+  <meta property="og:title" content="달콤베이커리 | 세상에 하나뿐인 주문제작 케이크">
+  <meta property="og:description" content="100% 수제 케이크 전문점. 당신의 사진과 스토리로 만드는 주문제작 케이크.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.catests.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;family=Noto+Sans+KR:wght@400;700;900&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Warm mood palette with strong contrast */
+      --c-main:#92400E; /* CTA, dark amber for contrast */
+      --c-accent:#F59E0B; /* accents */
+      --c-accent-2:#B45309; /* hover, borders */
+      --c-bg:#FFF7ED; /* page bg warm */
+      --c-panel:#FFFFFF; /* cards, panels */
+      --c-dark:#1F2937; /* text dark */
+      --c-mid:#374151; /* secondary text */
+      --c-soft:#FDE68A; /* soft highlight */
+      --c-subtle:#E5E7EB; /* lines */
+      --shadow-1:0 6px 18px rgba(17,24,39,0.12);
+      --shadow-2:0 10px 30px rgba(17,24,39,0.18);
+      --radius-1:14px;
+      --radius-2:20px;
+    }
+    *{box-sizing:border-box}
+    html:focus-within{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Inter","Noto Sans KR",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--c-bg);
+      color:var(--c-dark);
+      line-height:1.6;
+    }
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+    header{
+      position:fixed;top:0;left:0;right:0;z-index:50;
+      background:rgba(255,255,255,0.86);
+      backdrop-filter:saturate(140%) blur(8px);
+      border-bottom:1px solid rgba(0,0,0,0.06);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;padding:14px 0;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-name{font-weight:900;letter-spacing:-0.2px}
+    .cta{
+      display:inline-flex;align-items:center;gap:10px;
+      background:var(--c-main);color:#fff;
+      padding:14px 18px;border-radius:999px;
+      box-shadow:0 8px 20px rgba(146,64,14,0.28);
+      font-weight:700;font-size:18px;border:2px solid transparent;
+      transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+      will-change:transform;
+    }
+    .cta:hover{transform:scale(1.02);box-shadow:0 14px 32px rgba(146,64,14,0.38);background:#7C2D12}
+    .cta:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px var(--c-soft), 0 8px 20px rgba(146,64,14,0.28)}
+    .cta svg{width:18px;height:18px;fill:#fff;flex:none}
+
+    /* Hero */
+    .hero{
+      position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;
+      background:linear-gradient(135deg,#FFE8D6 0%,#FFD6A5 35%,#F59E0B 100%);
+    }
+    .hero::before,
+    .hero::after{
+      content:"";position:absolute;border-radius:50%;
+      filter:blur(50px);opacity:.35;animation:floaty 3.2s ease-in-out infinite alternate;
+      will-change:transform;
+    }
+    .hero::before{width:360px;height:360px;left:-60px;top:120px;background:#FDE68A;animation-delay:.2s}
+    .hero::after{width:320px;height:320px;right:-40px;bottom:100px;background:#FB923C;animation-delay:.8s}
+
+    .hero-box{
+      position:relative;z-index:2;margin-top:60px;
+      background:rgba(255,255,255,0.92);
+      border:1px solid rgba(0,0,0,0.06);
+      box-shadow:var(--shadow-2);
+      padding:28px; border-radius:var(--radius-2);
+      max-width:880px;
+    }
+    .eyebrow{
+      display:inline-block;background:#111827;color:#fff;padding:6px 10px;border-radius:999px;
+      font-size:14px;font-weight:700;letter-spacing:0;
+    }
+    h1{
+      margin:14px 0 10px 0;
+      font-weight:900;
+      font-size:clamp(36px,5vw,72px);
+      line-height:1.1;
+      letter-spacing:-0.7px;
+      color:var(--c-dark);
+      animation:headlinePop .52s cubic-bezier(.2,1.2,.2,1) both;
+      text-wrap:balance;
+    }
+    .hero-sub{
+      font-size:clamp(16px,1.5vw,20px);color:var(--c-mid);margin-bottom:18px
+    }
+    .hero-bullets{
+      display:flex;flex-wrap:wrap;gap:10px 14px;margin:14px 0 24px 0
+    }
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #E5E7EB;color:#111827;
+      padding:8px 12px;border-radius:999px;font-weight:600;font-size:14px
+    }
+    .hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .microcopy{font-size:14px;color:#111827;background:#FDE68A;border:1px solid #F59E0B;padding:8px 10px;border-radius:10px}
+
+    .scroll-cue{
+      position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;
+      display:flex;align-items:center;gap:10px;color:#111827;background:rgba(255,255,255,0.85);
+      padding:8px 12px;border-radius:999px;border:1px solid rgba(0,0,0,0.08)
+    }
+    .scroll-cue svg{width:16px;height:16px;fill:#111827;animation:floaty 3s ease-in-out infinite alternate}
+
+    /* Section common */
+    section{position:relative;padding:72px 0}
+    .section-title{
+      font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-0.4px;margin:0 0 16px 0;
+    }
+    .section-sub{color:var(--c-mid);font-size:clamp(16px,1.5vw,20px);margin-bottom:24px}
+
+    /* 1. Pain - checklist with diagonal bg */
+    .diag-bg{
+      background:linear-gradient(160deg,#FFFFFF 0%, #FFF3E0 60%, #FFE5B4 100%);
+      clip-path:polygon(0 0,100% 0,100% 92%,0 100%);
+    }
+    .checklist{
+      display:grid;grid-template-columns:1fr;gap:12px;max-width:820px
+    }
+    .checkitem{
+      display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;
+      background:var(--c-panel);border:1px solid #E5E7EB;padding:14px 16px;border-radius:12px;
+      transition:border-color .2s ease, box-shadow .2s ease
+    }
+    .checkitem:hover{border-color:#B45309;box-shadow:0 6px 16px rgba(180,83,9,0.12)}
+    .checkitem svg{width:18px;height:18px;fill:#B45309;flex:none}
+
+    /* 2. Solution - Before/After split */
+    .split{
+      display:grid;gap:18px
+    }
+    .panel{
+      background:#111827;color:#fff;border-radius:16px;overflow:hidden;position:relative
+    }
+    .panel.light{background:#FFFFFF;color:#111827;border:1px solid #E5E7EB}
+    .panel-head{
+      padding:14px 16px;font-weight:800;border-bottom:1px solid rgba(255,255,255,0.12)
+    }
+    .panel.light .panel-head{border-bottom:1px solid #E5E7EB}
+    .panel-body{padding:14px 16px}
+    .flow{
+      display:grid;gap:10px
+    }
+    .flowitem{display:flex;gap:10px;align-items:flex-start}
+    .flowitem svg{width:18px;height:18px;flex:none}
+    .ba-images{
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px
+    }
+    .ba-images img{
+      border-radius:12px;border:1px solid #E5E7EB;transition:transform .25s ease, box-shadow .25s ease;
+      box-shadow:0 8px 22px rgba(17,24,39,0.12);will-change:transform
+    }
+    .ba-images img:hover{transform:scale(1.03);box-shadow:0 16px 36px rgba(17,24,39,0.22)}
+
+    /* 3. Features - Sticky left */
+    .features{
+      display:grid;grid-template-columns:1fr;gap:18px
+    }
+    .sticky-col{
+      position:sticky;top:86px;align-self:start;background:#111827;color:#fff;border-radius:18px;padding:22px;border:1px solid rgba(255,255,255,0.12);
+      box-shadow:var(--shadow-2)
+    }
+    .feat-list{display:grid;gap:14px}
+    .feat-card{
+      background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:flex-start;
+      transition:box-shadow .2s ease, border-color .2s ease
+    }
+    .feat-card:hover{box-shadow:0 10px 26px rgba(17,24,39,0.12);border-color:#B45309}
+    .icon{
+      width:22px;height:22px;border-radius:6px;background:#FDE68A;display:flex;align-items:center;justify-content:center;border:1px solid #F59E0B
+    }
+    .icon svg{width:14px;height:14px;fill:#111827}
+
+    /* 4. Trust - counters + reviews */
+    .trust{
+      background:linear-gradient(180deg,#FFFFFF 0%,#FDF6E9 100%);
+    }
+    .counters{
+      display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:14px
+    }
+    .counter{
+      background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;text-align:center;box-shadow:var(--shadow-1)
+    }
+    .num{
+      font-size:clamp(28px,5vw,56px);font-weight:900;letter-spacing:-0.5px;color:#111827
+    }
+    .label{color:#374151;font-weight:600}
+    .reviews{
+      display:grid;grid-template-columns:1fr;gap:12px
+    }
+    .review{
+      background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:16px;box-shadow:var(--shadow-1);
+      transition:transform .2s ease, border-color .2s ease
+    }
+    .review:hover{transform:translateY(-2px);border-color:#B45309}
+    .stars{display:flex;gap:4px;margin-bottom:8px}
+    .stars svg{width:16px;height:16px;fill:#F59E0B}
+    .review .name{font-weight:700;color:#111827;margin-top:6px}
+
+    /* 5. Process - Vertical timeline */
+    .timeline{
+      position:relative;padding-left:24px
+    }
+    .timeline::before{
+      content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:#F59E0B
+    }
+    .step{
+      position:relative;margin:0 0 18px 0;padding-left:8px
+    }
+    .step::before{
+      content:"";position:absolute;left:-4px;top:6px;width:14px;height:14px;border-radius:50%;background:#92400E;border:2px solid #F59E0B;box-shadow:0 0 0 3px #FFF7ED
+    }
+    .step-card{
+      background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px;box-shadow:var(--shadow-1)
+    }
+    .step-title{font-weight:800;margin:0 0 6px 0}
+
+    /* 6. Pricing - angled section + floating stack */
+    .pricing{
+      background:#111827;color:#fff;
+      clip-path:polygon(0 0,100% 6%,100% 100%,0 94%);
+    }
+    .price-grid{
+      display:grid;grid-template-columns:1fr;gap:14px;margin-top:10px
+    }
+    .price-card{
+      background:#18212F;color:#fff;border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:18px;position:relative;box-shadow:0 14px 34px rgba(0,0,0,0.32);
+      transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;will-change:transform
+    }
+    .price-card:hover{transform:translateY(-4px);box-shadow:0 24px 46px rgba(0,0,0,0.46);border-color:#F59E0B}
+    .badge{
+      position:absolute;top:14px;right:14px;background:#F59E0B;color:#111827;padding:6px 10px;border-radius:999px;font-weight:800;border:1px solid #B45309
+    }
+    .price{font-size:clamp(24px,3.5vw,36px);font-weight:900;margin:6px 0 10px 0}
+    .incl{display:grid;gap:8px;margin:10px 0}
+    .incl li{list-style:none;display:flex;gap:8px;align-items:flex-start}
+    .incl svg{width:16px;height:16px;fill:#FDE68A;flex:none}
+
+    /* Footer CTA */
+    footer{
+      background:#0B1220;color:#fff;padding-top:62px;padding-bottom:62px
+    }
+    .footer-top{display:grid;gap:12px;align-items:center;justify-items:start}
+    .footer-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .footer-grid{
+      display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px
+    }
+    .f-col{background:#0E172A;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:14px}
+    .f-title{font-weight:800;margin:0 0 8px 0}
+    .muted{color:#E5E7EB}
+    .copyright{margin-top:14px;color:#CBD5E1;font-size:14px}
+
+    /* Reveal animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.is-visible{opacity:1;transform:translateY(0)}
+    @keyframes headlinePop{
+      0%{transform:scale(.95)}
+      60%{transform:scale(1.02)}
+      100%{transform:scale(1)}
+    }
+    @keyframes floaty{
+      0%{transform:translate3d(0,0,0)}
+      100%{transform:translate3d(0,-3px,0)}
+    }
+
+    /* Responsive */
+    @media(min-width:768px){
+      .checklist{grid-template-columns:1fr 1fr}
+      .split{grid-template-columns:1fr 1fr}
+      .features{grid-template-columns:0.9fr 1.1fr}
+      .counters{grid-template-columns:repeat(3,1fr)}
+      .reviews{grid-template-columns:repeat(3,1fr)}
+      .price-grid{grid-template-columns:repeat(3,1fr)}
+      .footer-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(min-width:1200px){
+      .hero-box{padding:36px}
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .reveal{transition:none}
+      .hero::before,.hero::after{animation:none}
+      .scroll-cue svg{animation:none}
+      html:focus-within{scroll-behavior:auto}
+    }
+
+    /* Fixed preview banner */
+    .preview-banner{
+      position:fixed;left:0;right:0;bottom:0;background:#111827;color:#fff;opacity:.5;
+      padding:8px 12px;text-align:center;z-index:1000;font-size:14px
+    }
+  </style>
+<style>
+    .landy-highlight { outline: 2px dashed #3b82f6 !important; cursor: pointer !important; }
+    .landy-selected { outline: 3px solid #ef4444 !important; z-index: 1000; position: relative; box-shadow: 0 0 0 100vh rgba(0,0,0,0.1); }
+  </style></head>
+<body>
+  <header class="">
+    <div class="container nav" data-edit-id="el-cive22kir">
+      <div class="brand">
+        <img src="./img/logo_투명.png" alt="로고" style="max-height: 48px; width: 108px; height: 96px;" class="" data-edit-id="el-9amm0r3zv">
+        <div class="brand-name" data-edit-id="el-uaw1xpyph" style="display: none;">달콤베이커리</div>
+      </div>
+      <nav class="">
+        <a class="cta" href="https://www.catests.com" aria-label="예약 문의 바로가기" data-edit-id="el-rt19gzzm2">
+          <span class="" data-edit-id="el-mz8wtd4al" style="color: rgb(255, 255, 255); margin: 0px;">예약 문의</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="" data-edit-id="el-m1x9179ve" style="display: none;"><path d="M13 5l7 7-7 7M5 12h14" class="" data-edit-id="el-wfuqdfpfz" style="display: none;"></path></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home" data-parallax="0.2" data-edit-id="el-ncbzq02mq" style="transform: translate3d(0px, 11.41px, 0px); background-color: rgb(255, 255, 255);">
+      <div class="container" data-edit-id="el-qr2zxrh72">
+        <div class="hero-box reveal is-visible" data-edit-id="el-gvlxahybo">
+          <span class="eyebrow">100% 수제 케이크 전문점</span>
+          <h1 class="" data-edit-id="el-6vvpmvjvi">아직도 같은<br>케이크를 고르시나요?</h1>
+          <p class="hero-sub" data-edit-id="el-tvlperc4w">당신의 사진과 스토리로 만듭니다. 세상에 하나뿐인 주문제작 케이크.</p>
+          <div class="hero-bullets" data-edit-id="el-tm6nk6ttf">
+            <span class="pill" data-edit-id="el-azubv2pdg">👌디자인 자유 변경</span>
+            <span class="pill">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="" data-edit-id="el-fdn7ywe6d" style="display: none;"><path d="M12 8v8m-4-4h8" stroke="#111827" stroke-width="2" fill="none" class="" data-edit-id="el-6hdvh7g5h" style="display: none;"></path></svg>
+              알레르기 표기 제공
+            </span>
+            <span class="pill">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="" data-edit-id="el-4a07c70gf" style="display: none;"><path d="M3 12h18M12 3v18" stroke="#111827" stroke-width="2" fill="none" class=""></path></svg>
+              픽업 또는 배달
+            </span>
+            <span class="pill">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="" data-edit-id="el-gfjhmbuhp" style="display: none;"><path d="M8 7h8v10H8z" fill="#111827" class=""></path></svg>
+              안전 라벨 동봉
+            </span>
+          </div>
+          <div class="hero-actions" data-edit-id="el-ctm2inabd">
+            <a class="cta" href="https://www.catests.com">
+              <span class="">예약 문의</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="" data-edit-id="el-713zp6ou7" style="display: none;"><path d="M13 5l7 7-7 7M5 12h14" class=""></path></svg>
+            </a>
+            <span class="microcopy" data-edit-id="el-0w4llkr7b" style="background-color: rgb(240, 192, 0);">제작 가능 여부, 1분 내 답변</span>
+          </div>
+        </div>
+      </div>
+      <a href="#pain" class="scroll-cue" aria-label="아래 섹션으로 이동">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class=""><path d="M12 5v14m0 0l-6-6m6 6l6-6" stroke="#111827" stroke-width="2" fill="none" class=""></path></svg>
+        <span class="">더 알아보기</span>
+      </a>
+    </section>
+
+    <!-- 1. 공감: 체크리스트 + 대각 배경 -->
+    <section id="pain" class="diag-bg" data-edit-id="el-hz6d7ax5m">
+      <div class="container">
+        <h2 class="section-title reveal is-visible">이런 경험, 있으셨나요?</h2>
+        <p class="section-sub reveal is-visible">시간은 없고, 선택지는 적고, 결과는 아쉬웠다면 확인하세요.</p>
+        <div class="checklist">
+          <div class="checkitem reveal is-visible">
+            <div class="">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class=""><path d="M4 4h16v16H4z" fill="#FDE68A" stroke="#B45309" class=""></path></svg>
+            </div>
+            <div>원하는 디자인이 없어서 비슷한 걸로 타협했다</div>
+          </div>
+          <div class="checkitem reveal is-visible">
+            <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" fill="#FDE68A" stroke="#B45309"></path></svg>
+            </div>
+            <div class="">전화가 안 돼 예약 타이밍을 놓쳤다</div>
+          </div>
+          <div class="checkitem reveal is-visible">
+            <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" fill="#FDE68A" stroke="#B45309"></path></svg>
+            </div>
+            <div>모양은 예쁜데 맛은 평범해 실망했다</div>
+          </div>
+          <div class="checkitem reveal is-visible">
+            <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" fill="#FDE68A" stroke="#B45309"></path></svg>
+            </div>
+            <div>알레르기와 원재료 정보를 확인하기 어려웠다</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 해결: Before / After -->
+    <section id="solution" class="" data-edit-id="el-n4klflvah">
+      <div class="container" data-edit-id="el-ocm45gb0z">
+        <h2 class="section-title reveal is-visible" data-edit-id="el-r76epd8nu">복잡함 없이, 원하는 대로</h2>
+        <p class="section-sub reveal is-visible">과정은 단순하고 결과는 선명합니다.</p>
+        <div class="split" data-edit-id="el-8vob2f8lv">
+          <div class="panel reveal is-visible" data-parallax="0.15" style="transform: translate3d(0px, -8.14px, 0px);">
+            <div class="panel-head" data-edit-id="el-02zpp38gy">Before</div>
+            <div class="panel-body">
+              <div class="flow">
+                <div class="flowitem">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z" fill="#F59E0B"></path></svg>
+                  <div class="">전화만으로 긴 설명이 필요했다</div>
+                </div>
+                <div class="flowitem">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z" fill="#F59E0B"></path></svg>
+                  <div class="">샘플 몇 가지 중에서만 선택했다</div>
+                </div>
+                <div class="flowitem">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z" fill="#F59E0B"></path></svg>
+                  <div class="">최종 가격이 뒤늦게 확정됐다</div>
+                </div>
+              </div>
+              <div class="ba-images" style="margin-top:16px">
+                <img src="./img/5.포트폴리오1.png" alt="포트폴리오 Before 예시" loading="lazy" class="">
+                <img src="./img/5.포트폴리오2.png" alt="포트폴리오 Before 예시 2" loading="lazy" class="">
+              </div>
+            </div>
+          </div>
+          <div class="panel light reveal is-visible" data-parallax="0.28" style="transform: translate3d(0px, -15.93px, 0px);" data-edit-id="el-0t9hvjw6x">
+            <div class="panel-head" data-edit-id="el-kw64m4ynj">After</div>
+            <div class="panel-body" data-edit-id="el-a4j2bjmuj">
+              <div class="flow">
+                <div class="flowitem">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class=""><path d="M5 12h14M12 5v14" stroke="#92400E" stroke-width="2" fill="none"></path></svg>
+                  <div class="">사진과 문구만 보내면 바로 견적</div>
+                </div>
+                <div class="flowitem">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#92400E" stroke-width="2" fill="none"></path></svg>
+                  <div class="">시안 이미지를 미리 확인한다</div>
+                </div>
+                <div class="flowitem">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="#92400E" stroke-width="2" fill="none"></circle></svg>
+                  <div class="">픽업 또는 배달을 편하게 선택</div>
+                </div>
+              </div>
+              <div class="ba-images" style="margin-top:16px">
+                <img src="./img/5.포트폴리오2.png" alt="포트폴리오 After 예시" loading="lazy" class="">
+                <img src="./img/5.포트폴리오1.png" alt="포트폴리오 After 예시 2" loading="lazy" class="">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 18px; text-align: center;" class="reveal is-visible" data-edit-id="el-xjkxbge6w">
+          <a class="cta" href="https://www.catests.com" aria-label="주문제작 문의하기" data-edit-id="el-suytgm0nt">
+            <span class="">지금 가능 여부 확인</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7M5 12h14"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 혜택: Sticky 좌측 제목 + 우측 상세 -->
+    <section id="features" class="">
+      <div class="container features">
+        <div class="sticky-col reveal is-visible">
+          <h3 style="font-size:clamp(22px,3vw,32px);font-weight:800;margin:0 0 10px 0">핵심은 세 가지</h3>
+          <p style="margin:0 0 8px 0">간단한 요청. 빠른 확정. 안정된 맛.</p>
+          <p style="margin:0 0 12px 0" class="">무료 메시지 카드와 보냉 포장까지 포함됩니다.</p>
+          <a class="cta" href="https://www.catests.com">
+            <span>예약 문의</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7M5 12h14"></path></svg>
+          </a>
+        </div>
+        <div class="feat-list">
+          <div class="feat-card reveal is-visible">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" fill="#111827"></path></svg>
+            </div>
+            <div>
+              <div style="font-weight:800">개인화 디자인</div>
+              <div style="color:#374151">사진, 색상, 문구를 원하는 대로 조합합니다.</div>
+            </div>
+          </div>
+          <div class="feat-card reveal is-visible">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z" fill="#111827"></path></svg>
+            </div>
+            <div>
+              <div style="font-weight:800">신선한 재료</div>
+              <div style="color:#374151">제철 과일과 동물복지 우유만 사용합니다.</div>
+            </div>
+          </div>
+          <div class="feat-card reveal is-visible">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 6a2 2 0 110 4 2 2 0 010-4zm-5 9c0-2.2 3.3-3.4 5-3.4s5 1.2 5 3.4" fill="#111827"></path></svg>
+            </div>
+            <div>
+              <div style="font-weight:800" class="">안전 라벨</div>
+              <div style="color:#374151" class="">알레르기, 원재료, 보관법을 라벨로 제공합니다.</div>
+            </div>
+          </div>
+          <div class="feat-card reveal is-visible">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4H3V5zm0 10h18v4H3v-4z" fill="#111827"></path></svg>
+            </div>
+            <div>
+              <div style="font-weight:800" class="">일정 선택</div>
+              <div style="color:#374151">픽업 시간과 배달 시간을 자유롭게 고릅니다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 과정: 수직 타임라인 -->
+    <section id="process" class="" data-edit-id="el-3eoe7hlvt">
+      <div class="container" data-edit-id="el-57sybzxkp">
+        <h2 class="section-title reveal is-visible" data-edit-id="el-vgq6dszh5">주문부터 픽업까지, 이렇게 진행돼요</h2>
+        <p class="section-sub reveal is-visible">핵심 단계만 따라오면 됩니다.</p>
+        <div class="timeline">
+          <div class="step reveal is-visible">
+            <div class="step-card">
+              <div class="step-title">1. 문의</div>
+              <div class="">원하는 이미지와 문구를 보내주세요. 사이즈도 알려주세요.</div>
+            </div>
+          </div>
+          <div class="step reveal is-visible">
+            <div class="step-card">
+              <div class="step-title">2. 시안 확정</div>
+              <div class="">시안을 공유해 드립니다. 수정은 간단히 반영합니다.</div>
+            </div>
+          </div>
+          <div class="step reveal is-visible">
+            <div class="step-card">
+              <div class="step-title">3. 제작</div>
+              <div class="">당일 굽고 채우는 공정으로 신선함을 지킵니다.</div>
+            </div>
+          </div>
+          <div class="step reveal is-visible">
+            <div class="step-card">
+              <div class="step-title">4. 픽업 또는 배달</div>
+              <div class="">안전 포장으로 전달합니다. 보관 안내도 함께 드립니다.</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:14px" class="reveal is-visible">
+          <a class="cta" href="https://www.catests.com">
+            <span>내 날짜 가능 여부 확인</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7M5 12h14"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 신뢰: 숫자 카운터 + 후기 카드 -->
+    <section id="trust" class="trust">
+      <div class="container">
+        <h2 class="section-title reveal is-visible">후기가 말해주는 신뢰</h2>
+        <p class="section-sub reveal is-visible">강남과 서초 부모님들이 선택한 이유입니다.</p>
+        <div class="counters">
+          <div class="counter reveal is-visible">
+            <div class="num" data-count="1280">1280</div>
+            <div class="label">완성 케이크</div>
+          </div>
+          <div class="counter reveal is-visible">
+            <div class="num" data-count="73">73</div>
+            <div class="label">재구매 비율</div>
+          </div>
+          <div class="counter reveal is-visible">
+            <div class="num" data-count="4.9">4.9</div>
+            <div class="label">평균 평점</div>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="review reveal is-visible">
+            <div class="stars" aria-label="평점 5점">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+            </div>
+            <div class="">첫돌 케이크가 사진 그대로 나왔어요. 맛도 깔끔했습니다.</div>
+            <div class="name">김서윤</div>
+          </div>
+          <div class="review reveal is-visible">
+            <div class="stars" aria-label="평점 5점">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+            </div>
+            <div>알레르기 표기가 자세해 안심됐어요. 라벨도 예쁘네요.</div>
+            <div class="name">박도윤</div>
+          </div>
+          <div class="review reveal is-visible">
+            <div class="stars" aria-label="평점 5점">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+              <svg viewBox="0 0 24 24" style="opacity:.35"><path d="M12 2l3 7h7l-5.7 4.1 2.2 7L12 16l-6.5 4.1 2.2-7L2 9h7z"></path></svg>
+            </div>
+            <div class="">디자인 수정이 빨랐어요. 사진 촬영에서도 빛났습니다.</div>
+            <div class="name">이하준</div>
+          </div>
+        </div>
+        <div style="margin-top:14px" class="reveal is-visible">
+          <a class="cta" href="https://www.catests.com">
+            <span class="">후기처럼 경험해 보세요</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7M5 12h14"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 가격: 카드 3열 -->
+    <section id="pricing" class="pricing">
+      <div class="container">
+        <h2 class="section-title reveal is-visible" style="color:#fff">가격은 투명하게, 선택은 간단하게</h2>
+        <p class="section-sub reveal is-visible" style="color:#E5E7EB">사이즈와 토핑만 고르세요. 부가비용은 사전 안내합니다.</p>
+        <div class="price-grid">
+          <div class="price-card reveal is-visible">
+            <span class="badge">추천</span>
+            <div style="font-weight:800">Basic 6 inch</div>
+            <div class="price">49,000원부터</div>
+            <ul class="incl">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#FDE68A" stroke-width="2" fill="none"></path></svg>
+                <span>기본 바닐라 시트</span>
+              </li>
+              <li class="">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#FDE68A" stroke-width="2" fill="none"></path></svg>
+                <span>문구 인쇄 토퍼</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#FDE68A" stroke-width="2" fill="none"></path></svg>
+                <span>메시지 카드 포함</span>
+              </li>
+            </ul>
+            <a class="cta" href="https://www.catests.com"><span>이 옵션 문의</span><svg viewBox="0 0 24 24"><path d="M13 5l7 7-7 7M5 12h14"></path></svg></a>
+          </div>
+          <div class="price-card reveal is-visible" style="transform:translateY(10px)">
+            <div style="font-weight:800" class="">Standard 8 inch</div>
+            <div class="price">99,000원부터</div>
+            <ul class="incl">
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="#FDE68A" stroke-width="2" fill="none"></path></svg>
+                <span>프리미엄 생크림</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="#FDE68A" stroke-width="2" fill="none"></path></svg>
+                <span>과일 토핑 선택</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="#FDE68A" stroke-width="2" fill="none"></path></svg>
+                <span>사진 토퍼 1개</span>
+              </li>
+            </ul>
+            <a class="cta" href="https://www.catests.com"><span>이 옵션 문의</span><svg viewBox="0 0 24 24"><path d="M13 5l7 7-7 7M5 12h14"></path></svg></a>
+          </div>
+          <div class="price-card reveal is-visible" style="transform:translateY(20px)">
+            <div style="font-weight:800">Premium 10 inch</div>
+            <div class="price">159,000원부터</div>
+            <ul class="incl">
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="#FDE68A" stroke-width="2" fill="none"></path></svg>
+                <span>맞춤 색상 크림</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="#FDE68A" stroke-width="2" fill="none"></path></svg>
+                <span>토퍼 2개와 추가 데코</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="#FDE68A" stroke-width="2" fill="none"></path></svg>
+                <span>보냉 가방 제공</span>
+              </li>
+            </ul>
+            <a class="cta" href="https://www.catests.com"><span>이 옵션 문의</span><svg viewBox="0 0 24 24"><path d="M13 5l7 7-7 7M5 12h14"></path></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer CTA -->
+  <footer id="contact" class="">
+    <div class="container">
+      <div class="footer-top reveal is-visible">
+        <h2 class="section-title" style="color:#fff;margin-bottom:4px">오늘 예약하지 않으면, 원하는 날짜가 마감될 수 있습니다</h2>
+        <div class="footer-cta">
+          <a class="cta" href="https://www.catests.com">
+            <span>지금 예약 문의</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7M5 12h14" fill="none" stroke="#ffffff" stroke-width="2"></path></svg>
+          </a>
+          <span class="microcopy" style="background:#F59E0B;border-color:#B45309">원하시는 날짜를 먼저 확보하세요</span>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="f-col reveal is-visible">
+          <div class="f-title">연락처</div>
+          <div class="muted">전화 010-1234-5678</div>
+          <div class="muted">카카오톡 채널 달콤베이커리</div>
+          <div class="muted">이메일 hello@dalkom-bakery.kr</div>
+        </div>
+        <div class="f-col reveal is-visible">
+          <div class="f-title">위치</div>
+          <div class="muted">서울 강남구 역삼로 123, 1층 달콤베이커리</div>
+          <div class="muted">지하철 2호선 역삼역 도보 5분</div>
+        </div>
+        <div class="f-col reveal is-visible">
+          <div class="f-title">운영시간</div>
+          <div class="muted">월-토 10:00-20:00</div>
+          <div class="muted">일 11:00-18:00</div>
+          <div class="muted">픽업 마감 19:30</div>
+        </div>
+      </div>
+
+      <div class="copyright reveal is-visible">© 달콤베이커리. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <div class="preview-banner">이 페이지는 생성된 미리보기 화면입니다</div>
+
+  <script>
+    // IntersectionObserver reveal
+    (function(){
+      var els = document.querySelectorAll('.reveal');
+      if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('is-visible')}); return; }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(ent){
+          if(ent.isIntersecting){
+            ent.target.classList.add('is-visible');
+            io.unobserve(ent.target);
+          }
+        });
+      }, {threshold:0.15});
+      els.forEach(function(e){ io.observe(e); });
+    })();
+
+    // Parallax effect
+    (function(){
+      var items = document.querySelectorAll('[data-parallax]');
+      if(!items.length) return;
+      var rafId;
+      function update(){
+        items.forEach(function(el){
+          var speed = parseFloat(el.getAttribute('data-parallax')) || 0.2;
+          var rect = el.getBoundingClientRect();
+          var offset = (window.innerHeight - rect.top) * speed * 0.08;
+          el.style.transform = 'translate3d(0,'+ offset.toFixed(2) +'px,0)';
+        });
+        rafId = null;
+      }
+      function onScroll(){
+        if(rafId) return;
+        rafId = requestAnimationFrame(update);
+      }
+      window.addEventListener('scroll', onScroll, {passive:true});
+      update();
+    })();
+
+    // Count up numbers on reveal
+    (function(){
+      var nodes = document.querySelectorAll('.num');
+      function animate(el, target, isFloat){
+        var start = 0; var dur = 900; var st = null;
+        function step(ts){
+          if(!st) st = ts;
+          var p = Math.min((ts - st)/dur, 1);
+          var val = start + (target - start) * p;
+          el.textContent = isFloat ? val.toFixed(1) : Math.round(val).toString();
+          if(p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(ent){
+          if(ent.isIntersecting){
+            var t = parseFloat(ent.target.getAttribute('data-count'));
+            animate(ent.target, t, String(t).indexOf('.')>-1);
+            io.unobserve(ent.target);
+          }
+        });
+      },{threshold:0.4});
+      nodes.forEach(function(n){ io.observe(n); });
+    })();
+  </script>
+
+
+<script>
+  let selectedEl = null;
+
+  // 하이라이트 스타일 추가
+  const style = document.createElement('style');
+  style.textContent = `
+    .landy-highlight { outline: 2px dashed #3b82f6 !important; cursor: pointer !important; }
+    .landy-selected { outline: 3px solid #ef4444 !important; z-index: 1000; position: relative; box-shadow: 0 0 0 100vh rgba(0,0,0,0.1); }
+  `;
+  document.head.appendChild(style);
+
+  document.body.addEventListener('mouseover', (e) => {
+    e.stopPropagation();
+    if (selectedEl !== e.target && !e.target.classList.contains('landy-selected')) {
+        e.target.classList.add('landy-highlight');
+    }
+  });
+
+  document.body.addEventListener('mouseout', (e) => {
+    e.stopPropagation();
+    e.target.classList.remove('landy-highlight');
+  });
+
+  document.body.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    // 이전 선택 해제
+    if (selectedEl) {
+        selectedEl.classList.remove('landy-selected');
+    }
+    document.querySelectorAll('.landy-selected').forEach(el => el.classList.remove('landy-selected'));
+
+    selectedEl = e.target;
+    selectedEl.classList.add('landy-selected');
+    selectedEl.classList.remove('landy-highlight');
+
+    // 고유 ID 확인 또는 생성
+    let id = selectedEl.getAttribute('data-edit-id');
+    if (!id) {
+        id = 'el-' + Math.random().toString(36).substr(2, 9);
+        selectedEl.setAttribute('data-edit-id', id);
+    }
+
+    // 스타일 정보 추출
+    const computed = window.getComputedStyle(selectedEl);
+    
+    // RGB to Hex 변환 헬퍼
+    const rgbToHex = (rgb) => {
+        if (!rgb || rgb === 'rgba(0, 0, 0, 0)') return '#ffffff';
+        const sep = rgb.indexOf(',') > -1 ? ',' : ' ';
+        const rgbArr = rgb.substr(4).split(')')[0].split(sep);
+        let r = (+rgbArr[0]).toString(16), g = (+rgbArr[1]).toString(16), b = (+rgbArr[2]).toString(16);
+        if (r.length == 1) r = "0" + r;
+        if (g.length == 1) g = "0" + g;
+        if (b.length == 1) b = "0" + b;
+        return "#" + r + g + b;
+    }
+
+    window.parent.postMessage({
+        type: 'SELECTED',
+        payload: {
+            id,
+            tagName: selectedEl.tagName,
+            innerText: selectedEl.innerText,
+            styles: {
+                color: rgbToHex(computed.color),
+                backgroundColor: rgbToHex(computed.backgroundColor),
+                fontSize: computed.fontSize,
+                padding: computed.padding,
+                margin: computed.margin,
+                width: computed.width,
+                height: computed.height,
+                display: computed.display,
+                textAlign: computed.textAlign,
+                borderRadius: computed.borderRadius
+            }
+        }
+    }, '*');
+  });
+
+  window.addEventListener('message', (e) => {
+      const { type, payload } = e.data;
+      
+      if (type === 'UPDATE_STYLE') {
+          const { id, styleName, value } = payload;
+          const el = document.querySelector(`[data-edit-id="${id}"]`);
+          if (el) {
+              el.style[styleName] = value;
+          }
+      }
+      
+      if (type === 'UPDATE_TEXT') {
+          const { id, text } = payload;
+          const el = document.querySelector(`[data-edit-id="${id}"]`);
+          if (el) {
+              el.innerText = text; // innerText 사용 시 HTML 태그 사라짐 주의. 
+              // 텍스트 노드만 바꿀 수 있으면 좋겠지만 복잡하므로 innerText로 처리
+          }
+      }
+
+      if (type === 'REQUEST_HTML') {
+          // 저장 전 하이라이트 클래스 제거
+          const highlights = document.querySelectorAll('.landy-highlight, .landy-selected');
+          highlights.forEach(el => {
+              el.classList.remove('landy-highlight', 'landy-selected');
+          });
+          
+          window.parent.postMessage({
+              type: 'HTML_RESPONSE',
+              payload: document.documentElement.outerHTML
+          }, '*');
+      }
+  });
+</script>
+</body></html>
